@@ -205,7 +205,6 @@ ARG DATASAFETY_LINK=""
 ARG DATASAFETY_TEXT=""
 # NOTE: no python2 here and we already get 4.3+ for python3
 ARG MODERN_WSGIDAV=False
-ARG EXTERNAL_STATE=external-state
 ARG ENABLE_MIGUX=False
 ARG OPENSSH_VERSION=7.4
 ARG VGRID_LABEL=VGrid
@@ -883,7 +882,6 @@ ARG MIG_GIT_REPO
 ARG MIG_GIT_BRANCH
 ARG MIG_GIT_REV
 ARG MODERN_WSGIDAV
-ARG EXTERNAL_STATE
 ARG ENABLE_MIGUX
 
 WORKDIR $MIG_ROOT
@@ -909,8 +907,8 @@ RUN echo "Clone migrid: ${MIG_GIT_REPO} ${MIG_GIT_BRANCH} ${MIG_GIT_REV}" && \
     echo "migrid version: ${MIG_GIT_REPO} ${MIG_GIT_BRANCH} ${MIG_GIT_REV}" > \
         ./active-migrid-version.txt
 
-# Extend state/wwwpublic/ with site-specific data from EXTERNAL_STATE/wwwpublic/
-COPY ${EXTERNAL_STATE}/wwwpublic/* ${MIG_ROOT}/state/wwwpublic/
+# Extend state/wwwpublic/ with site-specific data from external-state/wwwpublic/
+COPY external-state/wwwpublic/* ${MIG_ROOT}/state/wwwpublic/
 
 # Section for installing migrid-ux
 RUN echo "Installing migrid-ux: ${ENABLE_MIGUX}"
