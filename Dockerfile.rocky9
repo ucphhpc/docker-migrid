@@ -911,7 +911,6 @@ RUN echo "Clone migrid: ${MIG_GIT_REPO} ${MIG_GIT_BRANCH} ${MIG_GIT_REV}" && \
 USER root
 WORKDIR /tmp
 RUN echo "Adding any wwwpublic data from external-state"
-RUN ls -lR external-state
 COPY --chown=$USER:$GROUP external-state/wwwpublic/ ${MIG_ROOT}/state/wwwpublic/
 RUN ls -lR ${MIG_ROOT}/state/wwwpublic/
 
