@@ -877,6 +877,7 @@ RUN if [ "${ENABLE_WORKFLOWS}" = "True" ]; then \
 #------------------------- next stage -----------------------------#
 FROM --platform=linux/$ARCH mig_dependencies AS download_mig
 LABEL MIGRID=true
+ARG DOCKER_MIGRID_ROOT
 ARG DOMAIN
 ARG MIG_GIT_REPO
 ARG MIG_GIT_BRANCH
