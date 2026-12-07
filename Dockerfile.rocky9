@@ -907,6 +907,14 @@ RUN echo "Clone migrid: ${MIG_GIT_REPO} ${MIG_GIT_BRANCH} ${MIG_GIT_REV}" && \
     echo "migrid version: ${MIG_GIT_REPO} ${MIG_GIT_BRANCH} ${MIG_GIT_REV}" > \
         ./active-migrid-version.txt
 
+# Extend state/wwwpublic/ with site-specific data from external-state/wwwpublic/
+USER root
+WORKDIR /tmp
+RUN echo "Adding any wwwpublic data from external-state"
+RUN ls -lR external-state
+COPY --chown=$USER:$GROUP external-state/wwwpublic/ ${MIG_ROOT}/state/wwwpublic/
+RUN ls -lR ${MIG_ROOT}/state/wwwpublic/
+
 # Section for installing migrid-ux
 RUN echo "Installing migrid-ux: ${ENABLE_MIGUX}"
 ENV FEATURE_MIGUX_REQUIREMENTS="$MIG_ROOT/mig/install/requirements/migux-requirements.txt"
@@ -921,12 +929,6 @@ USER $USER
 ENV FEATURE_MIGUX_POSTINSTALL="$MIG_ROOT/mig/install/postinstall/migux-postinstall"
 RUN if [ "${ENABLE_MIGUX}" == "True" ] && [ -e "${FEATURE_MIGUX_POSTINSTALL}" ]; then \
     "${FEATURE_MIGUX_POSTINSTALL}"; fi
-
-# Extend state/wwwpublic/ with site-specific data from external-state/wwwpublic/
-RUN echo "Adding any wwwpublic data from external-state"
-USER root
-WORKDIR /tmp
-COPY external-state/wwwpublic/ ${MIG_ROOT}/state/wwwpublic/
 
 #------------------------- next stage -----------------------------#
 FROM --platform=linux/$ARCH download_mig AS install_mig
