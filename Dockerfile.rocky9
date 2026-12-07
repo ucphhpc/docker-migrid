@@ -909,7 +909,7 @@ RUN echo "Clone migrid: ${MIG_GIT_REPO} ${MIG_GIT_BRANCH} ${MIG_GIT_REV}" && \
         ./active-migrid-version.txt
 
 # Extend state/wwwpublic/ with site-specific data from external-state/wwwpublic/
-COPY ${DOCKER_MIGRID_ROOT}/external-state/wwwpublic/* ${MIG_ROOT}/state/wwwpublic/
+COPY ${DOCKER_MIGRID_ROOT}/external-state/wwwpublic/ ${MIG_ROOT}/state/wwwpublic/
 
 # Section for installing migrid-ux
 RUN echo "Installing migrid-ux: ${ENABLE_MIGUX}"
