@@ -912,7 +912,6 @@ USER root
 WORKDIR /tmp
 RUN echo "Adding any wwwpublic data from external-state"
 COPY --chown=$USER:$GROUP external-state/wwwpublic/ ${MIG_ROOT}/state/wwwpublic/
-RUN ls -lR ${MIG_ROOT}/state/wwwpublic/ && cat ${MIG_ROOT}/state/wwwpublic/README.extra-data
 
 # Section for installing migrid-ux
 RUN echo "Installing migrid-ux: ${ENABLE_MIGUX}"

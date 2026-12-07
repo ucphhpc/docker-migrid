@@ -98,7 +98,7 @@ migrid-httpd-init.sh:
 
 initdirs: initcomposevars
 	mkdir -p external-state/wwwpublic
-	echo "Docker build adds data from external-state/wwwpublic/ here" > external-state/wwwpublic/README.extra-data
+	echo "Docker build adds data from external-state/wwwpublic/ here" > external-state/wwwpublic/README.custom
 	mkdir -p external-certificates
 	mkdir -p certs
 	mkdir -p httpd
