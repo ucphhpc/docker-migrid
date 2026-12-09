@@ -4,7 +4,7 @@ source default
 
 function check_web() {
   URL="$1"
-  ${DOCKER:?} run --rm --network host --dns 127.0.0.1 curlimages/curl:8.7.1 \
+  ${DOCKER:?} run --rm --network host --dns 127.0.0.1 curlimages/curl:latest \
     --connect-timeout 1 \
     --retry-connrefused \
     --retry 3 \
