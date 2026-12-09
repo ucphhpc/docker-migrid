@@ -1451,14 +1451,20 @@ RUN ln -s index-${DOMAIN}.html $MIG_ROOT/state/wwwpublic/index.html && \
     # Make an empty template for status popup and status page to use.
     # For inspiration on how to use it please refer to the samples at
     # https://github.com/ucphhpc/migrid-ucph-sites/tree/main/state/wwwpublic
-    echo '[]' > $MIG_ROOT/state/wwwpublic/status-events-${DOMAIN}.json && \
-    ln -s status-events-${DOMAIN}.json $MIG_ROOT/state/wwwpublic/status-events.json && \
+    if [ ! -e "$MIG_ROOT/state/wwwpublic/status-events-${DOMAIN}.json" ]; then \
+        echo '[]' > $MIG_ROOT/state/wwwpublic/status-events-${DOMAIN}.json; \
+    fi && \
+    if [ ! -e "$MIG_ROOT/state/wwwpublic/status-events.json" ]; then \
+        ln -s status-events-${DOMAIN}.json $MIG_ROOT/state/wwwpublic/status-events.json; \
+    fi && \
     ln -s status-dynamic.html $MIG_ROOT/state/wwwpublic/status.html && \
     # Optional site helpers which we symlink in order to use them if they exist
-    ln -s cookie-policy-${DOMAIN}.pdf \
-        $MIG_ROOT/state/wwwpublic/cookie-policy.pdf && \
-    ln -s site-privacy-policy-${DOMAIN}.pdf \
-        $MIG_ROOT/state/wwwpublic/site-privacy-policy.pdf && \
+    if [ ! -e "$MIG_ROOT/state/wwwpublic/cookie-policy.pdf" ]; then \
+        ln -s cookie-policy-${DOMAIN}.pdf $MIG_ROOT/state/wwwpublic/cookie-policy.pdf; \
+    fi && \
+    if [ ! -e "$MIG_ROOT/state/wwwpublic/site-privacy-policy.pdf" ]; then \
+        ln -s site-privacy-policy-${DOMAIN}.pdf $MIG_ROOT/state/wwwpublic/site-privacy-policy.pdf; \
+    fi && \
     ln -s security-${DOMAIN}.txt \
         $MIG_ROOT/state/wwwpublic/.well-known/security.txt && \
     ln -s security-${DOMAIN}.txt.asc \
