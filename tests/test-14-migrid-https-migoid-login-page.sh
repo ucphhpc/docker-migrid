@@ -4,7 +4,8 @@ source default
 
 # TODO: figure out why this fails in github action and switch
 #${DOCKER:?} run --rm --network host --dns 127.0.0.1 curlimages/curl:latest \
-${DOCKER:?} run --rm --network host --dns 127.0.0.1 curlimages/curl:8.7.1 \
+#${DOCKER:?} run --rm --network host --dns 127.0.0.1 curlimages/curl:8.7.1 \
+${DOCKER:?} run --rm --network host --dns 127.0.0.1 curlimages/curl:8.8.0 \
   --connect-timeout 1 \
   --retry-connrefused \
   --retry 3 \
