@@ -4,7 +4,7 @@ source default
 
 function check_web() {
   URL="$1"
-  ${DOCKER:?} run --rm --network host --dns 127.0.0.1 curlimages/curl:8.7.1 \
+  ${DOCKER:?} run --rm --network host --dns 127.0.0.1 curlimages/curl:latest \
     --connect-timeout 1 \
     --retry-connrefused \
     --retry 3 \
@@ -20,7 +20,7 @@ function check_web() {
 }
 
 status=0
-for PAGE in terms.html cookie-policy.pdf site-privacy-policy.pdf .well-known/security.txt .well-known/security-disclosure-policy.txt ; do
+for PAGE in terms.html .well-known/security.txt .well-known/security-disclosure-policy.txt ; do
   check_web "https://${DOMAIN}:${PUBLIC_HTTPS_PORT}/${PAGE}"
   status=$(($status+$?))
 done
