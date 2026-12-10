@@ -97,6 +97,9 @@ migrid-httpd-init.sh:
 	sed 's@#unset @unset @g;s@#export @export @g' migrid-httpd.env > migrid-httpd-init.sh
 
 initdirs: initcomposevars
+	mkdir -p external-state/wwwpublic
+	echo "Docker build copies data from local external-state/wwwpublic/" \
+	"to container ~mig/state/wwwpublic/." > external-state/wwwpublic/README.custom
 	mkdir -p external-certificates
 	mkdir -p certs
 	mkdir -p httpd
@@ -320,6 +323,7 @@ sitedataclean: wipesitedatawarning
 #            and thus runs full clean up of even the state dirs with user data
 #            Be careful NOT to use it on production systems!
 distclean: clean sitestateclean sitedataclean dockerclean dockervolumeclean
+	rm -fr ./external-state
 	rm -fr ./external-certificates
 	# NOTE: certs remove in clean is conditional - always remove it here
 	rm -fr ./certs
